@@ -1,8 +1,8 @@
 See the Background page for more information.
 
-See How Hydra works–part 1 for background on CouchDb as it relates to Hydra.
+See [How Hydra works Part 1](how-hydra-works-part-1) for background on CouchDb as it relates to Hydra.
 
-See How Hydra works - part 2 for the design details of Hydra.
+See [How Hydra works Part 2](how-hydra-works-part-2) for the design details of Hydra.
 
 See [Publish and subscribe by type](Publish-and-subscribe-by-type), Conversations, and the Stress Tester for examples of use in .NET.
 
