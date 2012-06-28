@@ -1,4 +1,4 @@
-See the Background page for more information.
+See the [Background](background) page for more information.
 
 See [How Hydra works Part 1](how-hydra-works-part-1) for background on CouchDb as it relates to Hydra.
 
