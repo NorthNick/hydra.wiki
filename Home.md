@@ -1,4 +1,3 @@
-# Hydra
 Hydra is a simple, highly redundant pull-based messaging system. It uses CouchDb as its message store, and replication to deliver messages. It can be used by any language capable of making HTTP calls, and a C# client implementation is included.
 ## Thumbnail
 Hydra is a _simple_, _highly redundant_, _pull-based_ _publish/subscribe_ message bus. In more detail:
