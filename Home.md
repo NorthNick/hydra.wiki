@@ -9,7 +9,7 @@ Hydra is a _simple_, _highly redundant_, _pull-based_ _publish/subscribe_ messag
 Hydra's simplicity is made possible by using [CouchDb](http://couchdb.apache.org) as the message store. This takes care of message delivery between store instances, using CouchDb's native replication mechanism.
 
 ## News
-Hydra is now housed both on [Git](http://github.com/NorthNick/hydra) and [CodePlex](http://hydra.codeplex.com). Code is synchronised but the Git documentation is still under construction, so please go to Codeplex for the full version.
+Hydra is now housed both on [Git](http://github.com/NorthNick/hydra) and [CodePlex](http://hydra.codeplex.com). Code and documentation should be synchronised between the two repositories
 
 ## The state of the project
 Hydra is in production use, in a messaging system delivering up to 2,000,000 messages per day. But the documentation and instructions are not yet ready for public consumption, so you need to be ready to do some discovery for yourself. But there are examples of "standard" use included in both the code and the Documentation wiki pages, so it should not be too hard to get going. 
