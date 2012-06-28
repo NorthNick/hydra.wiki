@@ -66,4 +66,4 @@ That was a lightning tour of CouchDb as it relates to Hydra. The key points are:
 
 There’s a lot more to CouchDb than this. In particular I’ve said very little about map/reduce and CouchDb’s use of a RESTful HTTP interface. Maybe another day…
  
-The second page is about how Hydra uses CouchDb to create a messaging system that can give guaranteed, mostly ordered message delivery across a distributed system, without the need for any server components besides CouchDb itself.
+The [second page](how-hydra-works-part-2) is about how Hydra uses CouchDb to create a messaging system that can give guaranteed, mostly ordered message delivery across a distributed system, without the need for any server components besides CouchDb itself.
