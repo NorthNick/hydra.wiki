@@ -4,16 +4,16 @@ See [How Hydra works Part 1](how-hydra-works-part-1) for background on CouchDb a
 
 See [How Hydra works Part 2](how-hydra-works-part-2) for the design details of Hydra.
 
-See [Publish and subscribe by type](Publish-and-subscribe-by-type), Conversations, and the Stress Tester for examples of use in .NET.
+See [Publish and subscribe by type](Publish-and-subscribe-by-type), [Conversations](conversations), and the [Stress Tester](the-stress-tester) for examples of use in .NET.
 
-See Failover for information on how Hydra clients can transparently switch servers in case of failures.
+See [Failover](failover) for information on how Hydra clients can transparently switch servers in case of failures.
 
-See Scavenger Service for details of a .NET service to maintain the database.
+See [Scavenger Service](the-scavenger-service) for details of a .NET service to maintain the database.
 
-An FAQ is gradually being constructed as people experience and overcome problems.
+An [FAQ](faq) is gradually being constructed as people experience and overcome problems.
  
 ## Code and documentation versions
-Documentation usually relates to the latest released version of Hydra. If the code and documentation change then the documentation page will have a footnote stating the first version of Hydra to which it applies. If that version is not yet released, then the documentation applies to the latest code in the Mercurial repository. If your downloaded version of the code is earlier than the Hydra version in the documentation footnote, then check back through the wiki page history to find the documentation that applies to your code.
+Documentation usually relates to the latest released version of Hydra. If the code and documentation change then the documentation page will have a footnote stating the first version of Hydra to which it applies. If that version is not yet released, then the documentation applies to the latest code in the repository. If your downloaded version of the code is earlier than the Hydra version in the documentation footnote, then check back through the wiki page history to find the documentation that applies to your code.
  
 ## Third party libraries
 Hydra uses the following libraries from other sources. All are included in the distribution:
