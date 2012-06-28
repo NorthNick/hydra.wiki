@@ -1,0 +1,27 @@
+See the Background page for more information.
+
+See How Hydra works–part 1 for background on CouchDb as it relates to Hydra.
+
+See How Hydra works - part 2 for the design details of Hydra.
+
+See [Publish and subscribe by type](Publish-and-subscribe-by-type), Conversations, and the Stress Tester for examples of use in .NET.
+
+See Failover for information on how Hydra clients can transparently switch servers in case of failures.
+
+See Scavenger Service for details of a .NET service to maintain the database.
+
+An FAQ is gradually being constructed as people experience and overcome problems.
+ 
+## Code and documentation versions
+Documentation usually relates to the latest released version of Hydra. If the code and documentation change then the documentation page will have a footnote stating the first version of Hydra to which it applies. If that version is not yet released, then the documentation applies to the latest code in the Mercurial repository. If your downloaded version of the code is earlier than the Hydra version in the documentation footnote, then check back through the wiki page history to find the documentation that applies to your code.
+ 
+## Third party libraries
+Hydra uses the following libraries from other sources. All are included in the distribution:
+* [Loveseat](https://github.com/soitgoes/LoveSeat). C# client for CouchDb access.
+* [Json.NET](http://json.codeplex.com/). The well-known JSON serialiser for .NET. Used by Loveseat, and directly in Hydra.
+* [The Reactive Extensions (Rx)](http://msdn.microsoft.com/en-us/data/gg577609). Microsoft's event-based programming framework. Rx is not absolutely critical to Hydra, but the philosophy fits well with a messaging system, so Hydra message streams are exposed as both events and IObservables.
+
+##Acknowledgements
+While Hydra is my own work, developed in my own time, it was created in response to issues arising in my work at Orbis Investment Advisory Limited, and test versions run on the organisation's computers and networks. My thanks go to Orbis for supporting and tolerating all sorts of computing experiments over the years.
+
+The Hydra logo was created by Matt Rose. Many thanks to him for his time and talent.
