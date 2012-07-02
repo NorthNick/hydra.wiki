@@ -1,5 +1,6 @@
 Sometimes networks or machines fail, and a Hydra server may become temporarily unreachable by some of its clients. Because all Hydra messages are delivered to all servers, this need not be a problem: as long as some server is reachable, clients can swap to that one to continue posting and receiving messages.
- 
+
+## Round-robin failover
 The .NET library for Hydra supports transparent failover. If you have a list of Hydra servers, then you can supply them in the initial HydraService creation as follows:
 ```csharp
 var servers = new List<string> {"server1", "server2"};
@@ -13,6 +14,16 @@ Behind the scenes there are a few elements to this:
 2. The RoundRobinConfigProvider monitors notifications from all the pollers in the app, and decides whether to swap server or not. If it feels there is a sufficiently serious problem, it switches the app to use a different server.
 3. Every time the poller polls, it first checks to see if the application server has changed since the last poll. If it has, then it uses the new server.
  
-The RoundRobinConfigProvider class is not very clever about server switching: when notified of an error from the currently active server, it switches to the next one in the provided list. A better system would actively check the state of the servers in the background and make active decisions about which one to use. Fortunately RoundRobinConfigProvider is just an implementation of the IConfigProvider interface, and a better implementation can be swapped in.
+The RoundRobinConfigProvider class is not very clever about server switching: when notified of an error from the currently active server, it switches to the next one in the provided list.
+
+## Nearest server failover
+A better system would actively check the state of the servers in the background and make active decisions about which one to use. The NearestServerConfigProvider does this. It is created in just the same way as the RoundRobinConfigProvider:
+```csharp
+var servers = new List<string> {"server1", "server2"};
+_hydraService = new HydraService(new NearestServerConfigProvider(servers, "hydra"));
+```
+NearestServerConfigProvider periodically executes a query on each of the servers. If one of them is significantly faster to respond than the current server, it will switch. This means that a temporary local server failure will cause the system to switch to a more distant one, but then switch back when the local server comes back on line. It only switches if a server is significantly faster, to prevent constant flitting between two servers with similar response times.
  
-Note that failure to send a message notifies the IConfigProvider, and also raises an error to the client. This means that there is a good chance that retrying a failed send will work. It might be useful to add a retry into the main sending code and only raise an error if repeated retries fail.
+Note that, under either failover mechanism, failure to send a message notifies the IConfigProvider, and also raises an error to the client. This means that there is a good chance that retrying a failed send will work. It might be useful to add a retry into the main sending code and only raise an error if repeated retries fail.
+
+_Hydra Version 0.4_
