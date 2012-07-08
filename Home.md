@@ -15,7 +15,7 @@ Hydra is now housed both on [Git](http://github.com/NorthNick/hydra) and [CodePl
 Hydra is in production use, in a messaging system delivering up to 2,000,000 messages per day. But the documentation and instructions are not yet ready for public consumption, so you need to be ready to do some discovery for yourself. But there are examples of "standard" use included in both the code and the Documentation wiki pages, so it should not be too hard to get going. 
 
 ## Getting started
-Take a look at the [Documentation guide](./Documentation-guide), in particular the Installation page, and then download the code and follow the instructions in the Readme file.
+Take a look at the [Documentation guide](https://github.com/NorthNick/hydra/wiki/Documentation-guide), in particular the Installation page, and then download the code and follow the instructions in the Readme file.
  
 ## Questions/feedback
 Questions and suggestions are very welcome - please submit them on the Issues page.
