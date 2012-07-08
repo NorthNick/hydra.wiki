@@ -10,3 +10,4 @@ This page is very much under construction, and will grow as questions are asked 
 WebRequest.DefaultWebProxy = null;
 ```
 Of course this only works if your system setup allows you to bypass the web proxy. Typically you can do this where calls are internal to a corporate network.
+2. **I cannot open the code in VS2010.** Hydra development is done in VS2012; solutions can be opened in VS2010, but you need SP1.
