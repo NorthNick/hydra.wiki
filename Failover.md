@@ -6,7 +6,7 @@ The .NET library for Hydra supports transparent failover. If you have a list of 
 var servers = new List<string> {"server1", "server2"};
 _hydraService = new HydraService(new RoundRobinConfigProvider(servers, "hydra"));
 ```
-The first argument can be any IEnumerable<string> and the system will use server1 until it fails, when it will swap to server2, and so on in a round-robin fashion.
+The first argument can be any IEnumerable\<string\> and the system will use server1 until it fails, when it will swap to server2, and so on in a round-robin fashion.
  
 Behind the scenes there are a few elements to this:
 
@@ -26,4 +26,12 @@ NearestServerConfigProvider periodically executes a query on each of the servers
  
 Note that, under either failover mechanism, failure to send a message notifies the IConfigProvider, and also raises an error to the client. This means that there is a good chance that retrying a failed send will work. It might be useful to add a retry into the main sending code and only raise an error if repeated retries fail.
 
-_Hydra Version 0.4_
+##Preferred server failover
+Sometimes you want some control over which server should be used: you might want the client to use a server on the local network if it is available, and only failover to a more remote server if the local one goes down. PreferredOrderConfigProvider gives this ability. It is created just as the other config providers:
+```csharp
+var servers = new List<string> {"server1", "server2"};
+_hydraService = new HydraService(new PreferredOrderConfigProvider(servers, "hydra"));
+```
+It polls the given list of servers, just like NearestServerConfigProvider, but it always uses the first working server in the list, regardless of response time. If that server fails, it will switch to one further down the list, and switch back when an earlier one in the list becomes available.
+
+_Hydra Version 0.5_
