@@ -17,9 +17,9 @@ In your subscribing app you ask it to listen for incoming messages of type MyMes
 ```csharp
 ...
 _subscriber = new Subscriber<MyMessage>(_hydraService);
-_subscriber.MessageOnQueue += SubscriberOnMessageOnQueue;
+_subscriber.MessageInQueue += SubscriberOnMessageInQueue;
 ...
-private void SubscriberOnMessageOnQueue(object sender, MyMessage message)
+private void SubscriberOnMessageInQueue(object sender, MyMessage message)
 {
      // Code to handle incoming MyMessage objects 
 } 
