@@ -1,4 +1,4 @@
-[Rx site](http://msdn.microsoft.com/en-us/data/gg577609.aspx)[Rx site](http://msdn.microsoft.com/en-us/data/gg577609.aspx)This page is very much under construction, and will grow as questions are asked and answered.
+This page is very much under construction, and will grow as questions are asked and answered.
 
 ## CouchDb
 1. **Futon is not working properly.** This is usually a browser issue: Futon only works properly in Firefox. Many features work fine in IE or Chrome but, if you experience problems, please try Firefox. In particular, if you decide to run the test suite in Futon, you should certainly use Firefox (and go into private browsing mode and turn off all browser caching.)
