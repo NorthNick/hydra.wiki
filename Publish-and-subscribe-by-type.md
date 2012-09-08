@@ -4,10 +4,10 @@ First you need to create an instance of the Hydra service in both the publishing
 
 ```csharp
 var servers = new List<string> {"server1", "server2"};
-_hydraService = new HydraService(new RoundRobinConfigProvider(servers, "hydra"));
+_hydraService = new HydraService(new RoundRobinProvider(servers, "hydra"));
 ```
 
-(The RoundRobinConfigProvider will use the first server in its list unless it fails, when it will switch to the second, and so on). In your publishing app you then create an instance of the Publisher class and send messages as follows:
+(The RoundRobinProvider will use the first server in its list unless it fails, when it will switch to the second, and so on). In your publishing app you then create an instance of the Publisher class and send messages as follows:
 ```csharp
 var publisher = new Publisher<MyMessage>(_hydraService);
 var message = new MyMessage {<set field values>};
@@ -27,3 +27,5 @@ private void SubscriberOnMessageInQueue(object sender, MyMessage message)
 And that’s it. Each MyMessage object sent by the publisher will raise an event on each subscriber. You can also have as many publishers as you like.
  
 This is the very simplest use of Hydra, where publish/subscribe is based entirely on .NET data types and messages are broadcast to all the world. More complex usages allow messages to be directed to particular destinations, listeners to pick up only messages from particular sources, bidirectional conversations and so on.
+
+_Hydra Version 0.5_

@@ -16,10 +16,10 @@ The Stress Tester consists of two components: a client, to be run on multiple te
 The client does several things:
 
 1. Sends test messages of configurable size, at configurable intervals. 
-2. Polls Hydra for test messages from other clients. 
+2. Listens to Hydra for test messages from other clients. 
 3. Sends error messages if incoming test messages are out of sequence. 
 4. Sends regular heartbeats containing configuration information. 
-5. Polls for messages from the console with configuration changes. 
+5. Listens for messages from the console with configuration changes. 
 
 Let's take these in sequence:
  
@@ -49,9 +49,9 @@ Messages are sent using a PubSubByType Publisher, using code like this:
     }
 ```
 
-**Poll Hydra for test messages and send error messages**. Using a PubSubByType Subscriber, each client polls for StressTestData messages. It keeps track of the latest sequence number from each of the other clients and, if a message arrives out of sequence, sends a StressTestError messages, using a PubSubByType Publisher.
+**Listen to Hydra for test messages and send error messages**. Using a PubSubByType Subscriber, each client listens for StressTestData messages. It keeps track of the latest sequence number from each of the other clients and, if a message arrives out of sequence, sends a StressTestError messages, using a PubSubByType Publisher.
  
-**Send heartbeats**. Every minute the client sends a StressTestControl message to the console. This contains the current values of the parameters described above when sending StressTestData messages, booleans to indicate whether the client is currently sending and currently polling, and the current Hydra buffer delay. Messages use the HydraMessage Source and Destination fields to identify the sending client and the destination console app, so cannot be sent using a PubSubByType Publisher. The code used for heartbeats is like this:
+**Send heartbeats**. Every minute the client sends a StressTestControl message to the console. This contains the current values of the parameters described above when sending StressTestData messages, booleans to indicate whether the client is currently sending and currently listening, and the current Hydra buffer delay. Messages use the HydraMessage Source and Destination fields to identify the sending client and the destination console app, so cannot be sent using a PubSubByType Publisher. The code used for heartbeats is like this:
 ```csharp
     ...
     _serializer = new HydraDataContractSerializer<StressTestControl>();
@@ -73,12 +73,12 @@ Messages are sent using a PubSubByType Publisher, using code like this:
     }
 ```
 
-**Poll for configuration changes**. Each client also polls for StressTestContol messages sent to it from the console app. On receipt of one of these it will update its current setting to match those of the message. Clients cannot use a PubSubByType Subscriber for this, as this is for broadcast messages and does not allow differentiation of messages intended for a single recipient. It therefore uses a lower-level mechanism which does allow specification of destination when polling, as follows:
+**Listen for configuration changes**. Each client also listens for StressTestContol messages sent to it from the console app. On receipt of one of these it will update its current setting to match those of the message. Clients cannot use a PubSubByType Subscriber for this, as this is for broadcast messages and does not allow differentiation of messages intended for a single recipient. It therefore uses a lower-level mechanism which does allow specification of destination when listening, as follows:
 ```csharp
-    _poller = _hydraService.GetPoller(new HydraByTopicByDestinationMessageFetcher(typeof(StressTestControl).FullName, _myName));
-    _controlSubscription = _poller.Select(hydraMessage => _serializer.Deserialize(hydraMessage.Data)).ObserveOn(SynchronizationContext.Current).Subscribe(OnControlRecv);
+    _listener = _hydraService.GetListener(new HydraByTopicByDestinationMessageFetcher(typeof(StressTestControl).FullName, _myName));
+    _controlSubscription = _listener.Select(hydraMessage => _serializer.Deserialize(hydraMessage.Data)).ObserveOn(SynchronizationContext.Current).Subscribe(OnControlRecv);
 ```
-Here we use GetPoller and HydraByTopicByDestinationMessageFetcher, which polls for message with the given Topic and Destination values. Topic is just the name of the type and matches the Topic above when sending StressTestControl messages; Destination is the name of the client - this matches the Source value used when sending messages, and is used by the console app when it wants to send messages to a particular client.
+Here we use GetListener and HydraByTopicByDestinationMessageFetcher, which listens for message with the given Topic and Destination values. Topic is just the name of the type and matches the Topic above when sending StressTestControl messages; Destination is the name of the client - this matches the Source value used when sending messages, and is used by the console app when it wants to send messages to a particular client.
  
 HydraByTopicByDestinationMessageFetcher returns HydraMessage objects, which the Select statement takes and deserialises the Data field into a StressTestControl object to be passed to OnControlRecv to update the configuration.
  
@@ -86,24 +86,26 @@ HydraByTopicByDestinationMessageFetcher returns HydraMessage objects, which the 
  
 The console is simpler than the client. It does the following:
 
-1. Polls for test messages. 
-2. Polls for error messages. 
-3. Polls for heartbeats. 
+1. Listens for test messages. 
+2. Listens for error messages. 
+3. Listens for heartbeats. 
 4. Sends configuration change messages on request. 
 
 Again taking these in sequence:
  
-**Poll for test messages**. These are the StressTestData messages sent by the test clients around the network. The console maintains a collection of Windows controls, one for each known client, used to display information about that client. It console polls for the StressTestData messages using a PubSubByType Subscriber and passes each one on receipt to the control for its sender (creating the control if it does not already exist). The message is used to update a display of how many messages the client has sent.
+**Listen for test messages**. These are the StressTestData messages sent by the test clients around the network. The console maintains a collection of Windows controls, one for each known client, used to display information about that client. It listens for the StressTestData messages using a PubSubByType Subscriber and passes each one on receipt to the control for its sender (creating the control if it does not already exist). The message is used to update a display of how many messages the client has sent.
  
-**Poll for error messages**. The console sets up a PubSubByType Subscriber to StressTestError messages and again passes each one on receipt to its control, which updates its disaply of how many errors the client has received.
+**Listen for error messages**. The console sets up a PubSubByType Subscriber to StressTestError messages and again passes each one on receipt to its control, which updates its disaply of how many errors the client has received.
  
-**Poll for heartbeats**. These are the StressTestControl messages above. Just as they needed a lower mecanism to send, so they need that same mechanism to receive. The console polls for StressTestControl messages directed to itself using this code:
+**Listen for heartbeats**. These are the StressTestControl messages above. Just as they needed a lower-level mechanism to send, so they need that same mechanism to receive. The console listens for StressTestControl messages directed to itself using this code:
 ```csharp
 ...
-    _poller = _hydraService.GetPoller(new HydraByTopicByDestinationMessageFetcher(typeof(StressTestControl).FullName, "StressTestConsole"));
-    _controlSubscription = _poller.ObserveOn(SynchronizationContext.Current).Subscribe(OnControlRecv);
+    _listener = _hydraService.GetListener(new HydraByTopicByDestinationMessageFetcher(typeof(StressTestControl).FullName, "StressTestConsole"));
+    _controlSubscription = _listener.ObserveOn(SynchronizationContext.Current).Subscribe(OnControlRecv);
 ...
 ```
 Where OnControlRecv handles the incoming message by passing it to the relevant control, which updates its display of the current values of the configuration values for the client. This is the same process that the client uses for subscribing to control messages, but the specified destination is the console rather than the client.
  
 **Send configuration messages**. The Windows control for each client allows the console user to specify new values for the configuration values, and click an update button. This button causes the control to send a StressTestControl message whose destination is the client being reconfigured. This uses the same mechanism as the client does when it sends out heartbeats.
+
+_Hydra Version 0.5_
