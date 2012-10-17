@@ -4,10 +4,9 @@ First you need to create an instance of the Hydra service in both the publishing
 
 ```csharp
 var servers = new List<string> {"server1", "server2"};
-_hydraService = new HydraService(new RoundRobinProvider(servers, "hydra"));
+_hydraService = new HydraService(new NearestServerProvider(servers, "hydra"));
 ```
 
-(The RoundRobinProvider will use the first server in its list unless it fails, when it will switch to the second, and so on). In your publishing app you then create an instance of the Publisher class and send messages as follows:
 ```csharp
 var publisher = new Publisher<MyMessage>(_hydraService);
 var message = new MyMessage {<set field values>};
