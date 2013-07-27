@@ -9,7 +9,7 @@ Hydra is a _simple_, _highly redundant_, _pull-based_ _publish/subscribe_ messag
 Hydra's simplicity is made possible by using [CouchDb](http://couchdb.apache.org) as the message store. This takes care of message delivery between store instances, using CouchDb's native replication mechanism.
 
 ## News
-Hydra has acquired an experimental Java client. The code is in the Java subdirectory for anyone who wants to take a look, and it will soon be available as a maven package.
+Hydra has acquired an experimental Java client. The code is in the Java subdirectory for anyone who wants to take a look, and it will soon be available as a Maven package.
 
 Hydra now has a [NuGet](http://www.nuget.org) release. There are three packages available: Hydra-Messaging, Hydra-PubSubByType, and Hydra-Conversations. Installing either of the last two will also install the first; and installing any of them will install Hydra's JSON.NET and Reactive Extensions dependencies.
 
