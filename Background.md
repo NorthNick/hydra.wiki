@@ -4,16 +4,18 @@ Hydra is an attempt at a new type of messaging system. In traditional push-based
  
 Hydra consists of two parts. The first is the set of CouchDb databases. These contain a single CouchDb view (not unlike a SQL view), which has a few lines of JavaScript to help clients when they come to poll for messages. They also have full-mesh replication set up (i.e. every database replicates with every other one), which takes a couple of minutes to configure, but then needs no further intervention, ever.
  
-The second part is a C# client-side library to help with sending and receiving messages. This allows clients to send serialised .NET objects as messages and poll for new incoming messages, which are then raised as events. In principle any serialisable object can be sent as a message but Hydra provides a HydraMessage class containing standard fields like Topic, Source, Destination, Handle (for two-way conversations), Data etc. It also provides some standard CouchDb views allowing clients to poll for messages by Topic and Destination so that they can select just the messages of interest to them. All polling and event raising occurs on thread pool threads so does not affect client responsiveness.
+The second part is a set of language-specific client-side libraries to help with sending and receiving messages. These allows clients to send serialised objects as messages and poll for new incoming messages, which are then raised as events or as elements in Observable streams. In principle any serialisable object can be sent as a message but Hydra provides a base HydraMessage class containing standard fields like Topic, Source, Destination, Handle (for two-way conversations), Data etc. The objects being sent are serialiased into the Data field, and then desrialised on receipt. It also provides some standard CouchDb views allowing clients to poll for messages by Topic and Destination so that they can select just the messages of interest to them. All polling and event raising occurs on thread pool threads so does not affect client responsiveness.
  
 ## Benefits
  
 The outcome of all this is a highly robust messaging platform. By setting up a few replicating CouchDb instances in different locations, the system can tolerate any number of failures and network problems as long as at least one of the instances is reachable. When any failures are fixed, everything just catches up on missed messages and starts working again. So this gives disaster recovery for free – there is no notion of backup system or failing over: every instance is live and you just use whichever ones are most convenient.
  
-A potential side-benefit is that the interface to CouchDb is HTTP, and messages are sent as JSON. This means that clients do not have to be .NET: anything that talks HTTP and JSON can be a client, so you could have a JavaScript client in a web browser if you wanted.
+A side-benefit is that the interface to CouchDb is HTTP, and messages are sent as JSON. This means that clients in different languages can talk to each other easily. For example, .NET and Java systems can exchange messages simply by defining serialisable classes with the same set of field names and types.
  
-It’s also pretty simple. The client-side library is a couple of hundred lines of code and the server side is a few lines of JavaScript (though new types of message would probably require a few more lines). Fault-tolerant systems usually involve more code and more complexity, but Hydra delegates all of that to CouchDb so remains lightweight.
+It’s also pretty simple. The client-side library is a few hundred lines of code and the server side is a few lines of JavaScript (though new types of message would probably require a few more lines). Fault-tolerant systems usually involve more code and more complexity, but Hydra delegates all of that to CouchDb so remains lightweight.
  
 ## Problems
  
 I don’t know of any yet, but CouchDb is an unknown quantity with very few tools for management and monitoring. Hydra might just swap the known problems with MSMQ-based systems for as-yet-unknown ones with CouchDb.
+
+_Hydra Version 2.0_

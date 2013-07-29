@@ -4,7 +4,7 @@ First you need to create an instance of the Hydra service in both the publishing
 
 ```csharp
 var servers = new List<string> {"server1", "server2"};
-_hydraService = new HydraService(new NearestServerProvider(servers, "hydra"));
+_hydraService = new StdHydraService(new NearestServerProvider(servers, "hydra"));
 ```
 
 ```csharp
@@ -27,4 +27,4 @@ And that’s it. Each MyMessage object sent by the publisher will raise an event
  
 This is the very simplest use of Hydra, where publish/subscribe is based entirely on .NET data types and messages are broadcast to all the world. More complex usages allow messages to be directed to particular destinations, listeners to pick up only messages from particular sources, bidirectional conversations and so on.
 
-_Hydra Version 0.5_
+_Hydra Version 2.0_
