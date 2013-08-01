@@ -2,7 +2,15 @@
 Before you can start coding in Java you will need to:
 
 1. Install CouchDb. Follow the instructions [here](https://github.com/NorthNick/hydra/blob/master/CouchDb/Readme.txt) to install and configure the latest CouchDb. It does not matter whether you install a Windows or *NIX version, as long as your client machines can make HTTP calls to it.
-2. Get the binaries. The simplest way to do this will as a Maven dependency, as soon as it is set up. Until then, you can fetch the code and compile the hydra project yourself.
+2. Get the binaries. The simplest way to do this will as a Maven dependency, using the POM XML below. Alternatively, you can fetch the code and compile the hydra project yourself.
+
+```xml
+<dependency>
+  <groupId>uk.co.shastra.hydra</groupId>
+  <artifactId>hydra</artifactId>
+  <version>2.0.0</version>
+</dependency>
+```
 
 ##Examples
 The core part of Hydra is extremely flexible in construction, sending and delivery of messages. But the most common scenarios have been packaged up into easy-to-use functionality to make life simpler.
