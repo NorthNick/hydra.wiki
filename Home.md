@@ -9,7 +9,7 @@ Hydra is a _simple_, _highly redundant_, _pull-based_ _publish/subscribe_ messag
 Hydra's simplicity is made possible by using [CouchDb](http://couchdb.apache.org) as the message store. This takes care of message delivery between store instances, using CouchDb's native replication mechanism.
 
 ## News
-Hydra now has an experimental Java client. The code is in the Java subdirectory for anyone who wants to take a look, and see [Getting Started With Java](getting-started-java) for details of the Maven package.
+Hydra now has an experimental Java client. The code is in the Java subdirectory for anyone who wants to take a look, and see [Getting Started With Java](https://github.com/NorthNick/hydra/wiki/Getting-started-java) for details of the Maven package.
 
 Hydra now has a [NuGet](http://www.nuget.org) release. There are three packages available: Hydra-Messaging, Hydra-PubSubByType, and Hydra-Conversations. Installing either of the last two will also install the first; and installing any of them will install Hydra's JSON.NET and Reactive Extensions dependencies.
 
@@ -17,7 +17,7 @@ Hydra now has a [NuGet](http://www.nuget.org) release. There are three packages 
 Hydra is in production use, in a messaging system delivering up to 2,000,000 messages per day. But the documentation and instructions are not yet ready for public consumption, so you need to be ready to do some discovery for yourself. But there are examples of "standard" use included in both the code and the Documentation wiki pages, so it should not be too hard to get going. 
 
 ## Getting started
-Take a look at the [Documentation guide](Documentation-guide), in particular the Installation page, and then download the code and follow the instructions in the Readme file.
+Take a look at the [Documentation guide](https://github.com/NorthNick/hydra/wiki/Documentation-guide), in particular the Installation page, and then download the code and follow the instructions in the Readme file.
  
 ## Questions/feedback
 Questions and suggestions are very welcome - please submit them on the Issues page.
