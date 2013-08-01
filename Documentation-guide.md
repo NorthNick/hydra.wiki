@@ -4,6 +4,8 @@ If you want to dive straight in and get coding, see the [Getting Started in .NET
 
 See [Failover](failover) for information on how Hydra clients can transparently switch servers in case of failures.
 
+See [Mongrel Messaging](mongrel-messaging) for exchanging messages between .NET and Java systems.
+
 See [Scavenger Service](the-scavenger-service) for details of a .NET service to maintain the database.
 
 An [FAQ](faq) is gradually being constructed as people experience and overcome problems.
