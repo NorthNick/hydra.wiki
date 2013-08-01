@@ -31,7 +31,7 @@ private void SubscriberOnMessageInQueue(object sender, Notification<MyMessage>> 
             // Code to handle incoming MyMessage objects
         case Kind.OnError:
             Exception ex = data.getException();
-            // Code to handle message deseriilisation errors.
+            // Code to handle message deserialisation errors.
     }
 } 
 ```
