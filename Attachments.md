@@ -16,9 +16,9 @@ publisher.Send(message, attachments);
 
 The example above uses the `Publisher<T>` class, but every Send method in Hydra has an optional attachments parameter so you are not restricted to this class. Attachments come in three varieties: StreamAttachment, StringAttachment and ByteArrayAttachment, each with an analogous constructor to StreamAttachment.
 
-The generic `Publisher<T>` and `Conversation<T>` classes now return information on attachments along with incoming messages. This means they no longer implement `IObservable<Notification<T>>`, but `IObservable<Notification<AugmentedMessage<T>>>`, where AugmentedMessage has Message and Attachments properties containing the message and its attachments, if any. Not that this is a breaking change from Hydra 2.0.
+The generic `Publisher<T>` and `Conversation<T>` classes now return information on attachments along with incoming messages. This means they no longer implement `IObservable<Notification<T>>`, but `IObservable<Notification<AugmentedMessage<T>>>`, where AugmentedMessage has Message and Attachments properties containing the message and its attachments, if any. Note that this is a breaking change from Hydra 2.0.
 
-Fetching attachments is through the IStore.GetAttachment method. Simply pass it an Attachment, and it gives back an System.Net.HttpContent object from which the attachment content can be extracted.
+Fetching attachments uses the IStore.GetAttachment method. Simply pass it an Attachment, and it gives back an AttachmentContent object from which the attachment content can be extracted as a Stream, String, or byte array.
 
 Attachments are not yet released, because CouchDb is missing the ability to post a document and attachments in an atomic action, so that they replicate atomically. Code to fix this is being incorporated, so attachment functionality should be available soon. The Java implementation will also need changes to be made to the Ektorp CouchDb library to take advantage of the new CouchDb functionality, but again I hope this will not take long.
 
