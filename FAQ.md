@@ -11,7 +11,7 @@ This page is very much under construction, and will grow as questions are asked 
 WebRequest.DefaultWebProxy = null;
 ```
 Of course this only works if your system setup allows you to bypass the web proxy. Typically you can do this where calls are internal to a corporate network.
-2. **I cannot open the code in VS2010.** Hydra development is done in VS2012; solutions can be opened in VS2010, but you need SP1.
+2. **I cannot open the code in VS2010.** Hydra development is done in VS2012 or above; solutions can be opened in VS2010, but you need SP1.
 3. **I'm having problems with my particular .NET Framework version or platform.** The distributed Hydra binaries are targeted to .NET Framework 4.0, and include Reactive Extensions (Rx) binaries for that version. Rx requires different binaries for different versions of the Framework and for different platforms, so you may want to replace the supplied ones with a different set from the [Rx site](http://msdn.microsoft.com/en-us/data/gg577609.aspx). Alternatively, if you add Hydra to your project using NuGet, it should automatically sort out the right set of binaries for you.
 4. **My Hydra application leaks memory.** The reactive extensions method used to implement polling turns out to leak memory. This problem is now fixed, so either fetching the latest code or using a NuGet package dated after 19 Dec 2013 should fix the problem.
 
