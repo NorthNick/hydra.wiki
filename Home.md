@@ -13,6 +13,8 @@ Hydra now has an experimental Java client. The code is in the Java subdirectory 
 
 Hydra now has a [NuGet](http://www.nuget.org) release. There are three packages available: Hydra-Messaging, Hydra-PubSubByType, and Hydra-Conversations. Installing either of the last two will also install the first; and installing any of them will install Hydra's JSON.NET and Reactive Extensions dependencies.
 
+For occasional updates on new releases of Hydra, follow [@_shastra](https://twitter.com/_shastra) on Twitter.
+
 ## The state of the project
 Hydra is in production use, in a messaging system delivering up to 2,000,000 messages per day. But the documentation and instructions are not yet ready for public consumption, so you need to be ready to do some discovery for yourself. But there are examples of "standard" use included in both the code and the Documentation wiki pages, so it should not be too hard to get going. 
 
