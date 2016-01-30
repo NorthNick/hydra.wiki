@@ -2,7 +2,8 @@ Hydra is a simple, highly redundant pull-based messaging system. It uses CouchDb
 
 .NET client: [![NuGet version](https://badge.fury.io/nu/Hydra-Messaging.svg)](https://badge.fury.io/nu/Hydra-Messaging)
  [![Build Status](https://ci.appveyor.com/api/projects/status/github/NorthNick/hydra?branch=master&svg=true)](https://ci.appveyor.com/project/NorthNick/hydra)  
-Java client: [![Build Status](https://travis-ci.org/NorthNick/hydra.svg?branch=master)](https://travis-ci.org/NorthNick/hydra)
+Java client: [![Maven Central](https://maven-badges.herokuapp.com/maven-central/uk.co.shastra.hydra/hydra/badge.svg)](https://maven-badges.herokuapp.com/maven-central/uk.co.shastra.hydra/hydra)
+ [![Build Status](https://travis-ci.org/NorthNick/hydra.svg?branch=master)](https://travis-ci.org/NorthNick/hydra)
 
 ## Thumbnail
 Hydra is a _simple_, _highly redundant_, _pull-based_ _publish/subscribe_ message bus. In more detail:
